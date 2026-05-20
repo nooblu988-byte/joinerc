@@ -1,0 +1,12 @@
+[2026-02-23T04:19:21.630Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: Error: Player is destroyed
+[2026-02-23T04:19:46.437Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-02-23T04:19:47.404Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-02-23T04:20:41.460Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-02-23T04:21:18.445Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-02-23T04:21:23.037Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-02-23T04:21:23.221Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: ReferenceError: getRainlinkPlayers is not defined
+[2026-04-22T17:37:50.415Z] [SYSTEM] FATAL: tokens.txt not found beside the EXE or in snapshot.
+[2026-05-11T13:11:37.673Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: TypeError: Cannot read properties of undefined (reading 'title')
+[2026-05-11T13:11:37.675Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: TypeError: Cannot read properties of undefined (reading 'title')
+[2026-05-11T13:11:37.677Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: TypeError: Cannot read properties of undefined (reading 'title')
+[2026-05-11T13:11:37.680Z] [SYSTEM] Unhandled Rejection at: [object Promise] reason: TypeError: Cannot read properties of undefined (reading 'title')

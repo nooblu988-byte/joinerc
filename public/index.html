@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VEROX CHEATS SELF BOT | Control Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <audio id="sfx-click" preload="auto" src="assets/click.mp3"></audio>
+    <audio id="sfx-welcome" preload="auto" src="assets/welcome.ogg"></audio>
+
+    <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
+        <div class="boot-inner">
+            <div class="boot-badge">VEROX</div>
+            <div class="boot-title">VEROX CHEATS</div>
+            <div class="boot-sub">SELF BOT • CONTROL HUB</div>
+            <div class="boot-loader">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="boot-progress" aria-hidden="true"><span></span></div>
+        </div>
+    </div>
+
+    <div class="login-overlay" id="login-overlay" aria-hidden="true">
+        <div class="login-card">
+            <div class="login-badge">Secure Access</div>
+            <div class="login-title">VEROX PANEL</div>
+            <div class="login-sub">Sign in to continue</div>
+            <div class="login-form">
+                <label class="login-label">Username</label>
+                <input id="login-username" type="text" autocomplete="username" placeholder="Enter username">
+                <label class="login-label mt-10">Password</label>
+                <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter password">
+                <button id="login-btn" class="btn btn-primary btn-block mt-20">
+                    <i class="fas fa-lock"></i> Login
+                </button>
+                <div class="login-hint">Default: username <strong>1</strong> / password <strong>1</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-overlay" id="action-overlay" aria-hidden="true">
+        <div class="action-card">
+            <div class="action-title" id="action-title">Starting bots…</div>
+            <div class="action-sub" id="action-sub">Waiting for bots to come online.</div>
+            <div class="action-spinner" aria-hidden="true"></div>
+        </div>
+    </div>
+
+    <div class="ambient-bg" aria-hidden="true">
+        <canvas id="particles" class="particles"></canvas>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="brand">
+                    <div class="brand-mark">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="brand-text">
+                        <div class="brand-title brand-title-animated">VEROX CHEATS</div>
+                        <div class="brand-subtitle">SELF BOT • CONTROL HUB</div>
+                    </div>
+                </div>
+            </div>
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>Dashboard</span>
+                </li>
+                <li data-tab="token-selection">
+                    <i class="fas fa-check-square"></i>
+                    <span>Token Selection</span>
+                </li>
+                <li data-tab="voice-controls">
+                    <i class="fas fa-microphone-alt"></i>
+                    <span>Voice Controls</span>
+                </li>
+                <li data-tab="music">
+                    <i class="fas fa-music"></i>
+                    <span>Music Player</span>
+                </li>
+                <li data-tab="spammer">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>Spammer</span>
+                </li>
+                <li data-tab="tokens">
+                    <i class="fas fa-key"></i>
+                    <span>Token Manager</span>
+                </li>
+                <li data-tab="reactions">
+                    <i class="fas fa-face-smile"></i>
+                    <span>Mass Reaction</span>
+                </li>
+                <li data-tab="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings & RPC</span>
+                </li>
+                <li data-tab="terminal">
+                    <i class="fas fa-terminal"></i>
+                    <span>Live Terminal</span>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot pulse"></span>
+                    <span id="global-status">Online</span>
+                </div>
+                <div class="sidebar-signature">VEROX CHEATS SELF BOT</div>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="topbar">
+                <div class="topbar-actions topbar-actions-left">
+                    <button id="theme-toggle" class="btn btn-secondary btn-sm">
+                        <i class="fas fa-palette"></i> Theme
+                    </button>
+                    <button id="force-disconnect" class="btn btn-danger btn-sm">
+                        <i class="fas fa-power-off"></i> Disconnect
+                    </button>
+                </div>
+                <div class="topbar-center">
+                    <div class="hub-title">AEGIS X VEROX</div>
+                    <div class="hub-subtitle">SELF BOT • CONTROL HUB</div>
+                </div>
+                <div class="topbar-actions topbar-actions-right">
+                    <div class="topbar-hint">Premium UI</div>
+                </div>
+            </header>
+
+            <!-- Global Token Selector Tab -->
+            <section id="token-selection" class="tab-content">
+                <div class="card-grid" id="global-token-selector-wrapper" style="margin-bottom: 20px;">
+                    <div class="card" style="grid-column: 1 / -1; width: 100%; margin: 0;">
+                        <div class="card-header" style="justify-content: center; padding: 25px;">
+                            <h2 style="font-size: 2.5rem;"><i class="fas fa-check-square"></i> Global Token Selector
+                            </h2>
+                        </div>
+                        <div class="card-body" style="padding: 20px;">
+                            <div
+                                style="display: flex; gap: 15px; align-items: center; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+                                <button id="select-all-tokens-btn" class="btn btn-primary"><i
+                                        class="fas fa-list-ul"></i>
+                                    Select All</button>
+                                <button id="clear-selected-tokens-btn" class="btn btn-secondary"><i
+                                        class="fas fa-eraser"></i> Clear</button>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <input type="number" id="random-count-input" value="5" min="1"
+                                        style="width: 80px; padding: 10px; border-radius: 8px;">
+                                    <button id="select-random-tokens-btn" class="btn btn-warning"><i
+                                            class="fas fa-random"></i> Select Random</button>
+                                    <button id="select-first-n-btn" class="btn btn-info"><i
+                                            class="fas fa-sort-numeric-down"></i> Select First</button>
+                                </div>
+                            </div>
+                            <div id="global-tokens-container"
+                                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 15px; max-height: 80vh; overflow-y: auto; padding: 25px; background: rgba(0,0,0,0.1); border-radius: 20px;">
+                                <!-- Checkboxes will be dynamically rendered here -->
+                                <em style="opacity: 0.7;">Loading tokens...</em>
+                            </div>
+                            <div
+                                style="text-align: center; margin-top: 15px; font-weight: bold; color: var(--primary-color);">
+                                <span id="selected-tokens-count" style="font-size: 1.5rem;">0</span> <span
+                                    style="opacity: 0.8;">Tokens Selected</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- Dashboard Tab -->
+            <section id="dashboard" class="tab-content active">
+                <div class="hero">
+                    <div class="hero-left">
+                        <h1 class="hero-title">Dashboard</h1>
+                        <p class="hero-desc">Launch, stop, and monitor all bots in one place.</p>
+                    </div>
+                    <div class="hero-right">
+                        <div class="quick-actions">
+                            <button id="start-all" class="btn btn-success btn-hero btn-block-lg">
+                                <i class="fas fa-play"></i> Start All
+                            </button>
+                            <button id="stop-all" class="btn btn-danger btn-hero btn-block-lg">
+                                <i class="fas fa-square"></i> Stop All
+                            </button>
+                            <button id="refresh-stats" class="btn btn-primary btn-hero btn-block-lg">
+                                <i class="fas fa-sync-alt"></i> Refresh
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Loaded</h3>
+                        <p id="stat-total">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Online Bots</h3>
+                        <p id="stat-online">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Active Guilds</h3>
+                        <p id="stat-guilds">0</p>
+                    </div>
+                </div>
+
+                <div class="card-grid">
+                    <div class="card" style="grid-column: 1 / -1;">
+                        <div class="card-header">
+                            <h2><i class="fas fa-wand-magic-sparkles"></i> Tips</h2>
+                            <span class="small">Use Token Selection to target specific bots.</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="controls">
+                                <button class="btn btn-secondary" data-jump="token-selection">
+                                    <i class="fas fa-check-square"></i> Open Token Selector
+                                </button>
+                                <button class="btn btn-info" data-jump="terminal">
+                                    <i class="fas fa-terminal"></i> View Live Terminal
+                                </button>
+                                <button class="btn btn-warning" data-jump="music">
+                                    <i class="fas fa-music"></i> Go to Music
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Voice Controls Tab -->
+            <section id="voice-controls" class="tab-content">
+                <header class="tab-header">
+                    <h1>Real-time Voice & Audio Controls</h1>
+                    <span class="small">Manage VC connections, custom audio files, and TTS.</span>
+                </header>
+
+                <div class="card-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-headset"></i> VC Connection Management</h2>
+                        </div>
+                        <div class="card-body">
+
+                            <input type="text" id="voice-channel-id" placeholder="Enter Voice Channel ID (for ID join)">
+                            <div class="controls mt-10">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="join-deafen">
+                                    <span class="checkmark"></span>
+                                    Deafen
+                                </label>
+                                <label class="checkbox-container ml-10">
+                                    <input type="checkbox" id="join-mute">
+                                    <span class="checkmark"></span>
+                                    Mute
+                                </label>
+                            </div>
+                            <div class="controls mt-10">
+                                <button id="join-owner" class="btn btn-primary">
+                                    <i class="fas fa-user"></i> Join Owner
+                                </button>
+                                <button id="join-id" class="btn btn-success">
+                                    <i class="fas fa-hashtag"></i> Join by ID
+                                </button>
+                                <button id="follow-owner" class="btn btn-secondary">
+                                    <i class="fas fa-walking"></i> Follow Owner
+                                </button>
+                                <button id="leave-vc" class="btn btn-danger">
+                                    <i class="fas fa-sign-out-alt"></i> Leave VC
+                                </button>
+                                <button id="fix-playback" class="btn btn-warning">
+                                    <i class="fas fa-wrench"></i> Fix Playback
+                                </button>
+                            </div>
+
+                            <div class="mt-20" style="display: flex; align-items: center; gap: 15px;">
+                                <label
+                                    style="font-weight: 700; font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px;">Join/Leave
+                                    Speed:</label>
+                                <div class="join-speed-selector" id="vc-speed-selector">
+                                    <div class="speed-option" data-speed="fast">Join Fast (FAST)</div>
+                                    <div class="speed-option active" data-speed="safe">Join Slowly (SAFE)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-file-audio"></i> Custom Audio Player</h2>
+                            <span class="small">Play local audio files from the /audios folder.</span>
+                        </div>
+                        <div class="card-body">
+
+                            <div class="input-group mt-15">
+                                <label>Upload Audio File:</label>
+                                <div class="btn-group">
+                                    <input type="file" id="audio-upload-input" accept="audio/*" style="display: none;">
+                                    <button id="browse-audio-btn" class="btn btn-secondary">
+                                        <i class="fas fa-folder-open"></i> Browse
+                                    </button>
+                                    <button id="upload-audio-btn" class="btn btn-primary">
+                                        <i class="fas fa-upload"></i> Upload
+                                    </button>
+                                </div>
+                                <span id="selected-file-name" class="small mt-5"
+                                    style="display: block; opacity: 0.7;">No file selected</span>
+                            </div>
+                            <div class="input-group mt-15">
+                                <label>Select Audio File:</label>
+                                <select id="audio-file-list" class="form-select">
+                                    <option value="">Loading audios...</option>
+                                </select>
+                            </div>
+                            <div class="controls mt-20">
+                                <button id="play-custom-audio" class="btn btn-success">
+                                    <i class="fas fa-play"></i> Play Audio
+                                </button>
+                                <button id="stop-custom-audio" class="btn btn-danger">
+                                    <i class="fas fa-stop"></i> Stop
+                                </button>
+                            </div>
+                            <div class="input-group mt-20">
+                                <label>Audio Volume Control</label>
+                                <div class="profile-input-grid">
+                                    <input type="number" id="custom-audio-volume" value="100" min="1"
+                                        max="1000000000000">
+                                    <button id="set-custom-audio-volume" class="btn btn-secondary">Set Volume</button>
+                                </div>
+                            </div>
+                            <div class="input-group mt-20">
+                                <label>Audio Filters & Bass</label>
+                                <div class="controls mt-10">
+                                    <button class="btn btn-sm btn-secondary custom-audio-filter-btn"
+                                        data-filter="bassboost">Bass Boost</button>
+                                    <button class="btn btn-sm btn-secondary custom-audio-filter-btn"
+                                        data-filter="nightcore">Nightcore</button>
+                                    <button class="btn btn-sm btn-secondary custom-audio-filter-btn"
+                                        data-filter="vaporwave">Vaporwave</button>
+                                    <button class="btn btn-sm btn-success custom-audio-filter-btn"
+                                        data-filter="clearhigh">High Clarity & Vol</button>
+                                    <button class="btn btn-sm btn-danger custom-audio-filter-btn"
+                                        data-filter="clear">Clear Filters</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2><i class="fas fa-comment-dots"></i> Text-to-Speech (TTS)</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="input-group">
+                                <textarea id="tts-content" rows="3" placeholder="Enter text to speak..."></textarea>
+                            </div>
+                            <button id="send-tts" class="btn btn-primary btn-block mt-10">
+                                <i class="fas fa-microphone"></i> Speak on All Bots
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Music Tab -->
+            <section id="music" class="tab-content">
+                <header class="tab-header">
+                    <h1>Music Control</h1>
+                </header>
+                <div class="card">
+                    <div class="card-body">
+
+                        <label class="mt-10">Search / URL</label>
+                        <input type="text" id="music-query" placeholder="Song Name or Link">
+                        <div class="controls mt-10">
+                            <button id="play-music" class="btn btn-primary">
+                                <i class="fas fa-play"></i> Play
+                            </button>
+                            <button id="pause-music" class="btn btn-secondary">
+                                <i class="fas fa-pause"></i> Pause
+                            </button>
+                            <button id="stop-music" class="btn btn-danger">
+                                <i class="fas fa-stop"></i> Stop
+                            </button>
+                            <button id="skip-music" class="btn btn-warning">
+                                <i class="fas fa-forward"></i> Skip
+                            </button>
+                            <button id="loop-music" class="btn btn-secondary" data-loop="false">
+                                <i class="fas fa-redo"></i> Loop: Off
+                            </button>
+                            <button id="seek-back" class="btn btn-info">
+                                <i class="fas fa-backward"></i> -10s
+                            </button>
+                            <button id="seek-forward" class="btn btn-info">
+                                <i class="fas fa-forward"></i> +10s
+                            </button>
+                        </div>
+                        <div class="input-group mt-10" id="timeline-container"
+                            style="display: none; background: rgba(0,0,0,0.1); padding: 10px; border-radius: 8px;">
+                            <div
+                                style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-color); margin-bottom: 5px;">
+                                <span id="time-current">0:00</span>
+                                <span id="time-total">0:00</span>
+                            </div>
+                            <input type="range" id="music-timeline" min="0" max="100" value="0"
+                                style="width: 100%; cursor: pointer; accent-color: var(--primary-color);">
+                            <div style="text-align: center; margin-top: 5px; font-weight: bold; color: var(--primary-color); font-size: 0.9rem;"
+                                id="now-playing-text"></div>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Volume Control</label>
+                            <div class="profile-input-grid">
+                                <input type="number" id="music-volume" value="100" min="1" max="1000000000000">
+                                <button id="set-volume" class="btn btn-secondary">Set Volume</button>
+                            </div>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Filters & Bass</label>
+                            <div class="controls mt-10">
+                                <button class="btn btn-sm btn-secondary filter-btn" data-filter="bassboost">Bass
+                                    Boost</button>
+                                <button class="btn btn-sm btn-secondary filter-btn"
+                                    data-filter="nightcore">Nightcore</button>
+                                <button class="btn btn-sm btn-secondary filter-btn"
+                                    data-filter="vaporwave">Vaporwave</button>
+                                <button class="btn btn-sm btn-success filter-btn" data-filter="clearhigh">High Clarity &
+                                    Vol</button>
+                                <button class="btn btn-sm btn-danger filter-btn" data-filter="clear">Clear
+                                    Filters</button>
+                            </div>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Voice Connection</label>
+
+                            <p class="small text-muted mt-10">Target Channel ID</p>
+                            <input type="text" id="music-channel-id" placeholder="Channel ID (Optional)">
+                            <div class="controls mt-10">
+                                <label class="checkbox-container">
+                                    <input type="checkbox" id="music-deafen">
+                                    <span class="checkmark"></span>
+                                    Deafen
+                                </label>
+                                <label class="checkbox-container ml-10">
+                                    <input type="checkbox" id="music-mute">
+                                    <span class="checkmark"></span>
+                                    Mute
+                                </label>
+                            </div>
+                            <div class="controls mt-10">
+                                <button class="btn btn-primary join-owner-music"><i class="fas fa-user"></i> Join
+                                    Owner</button>
+                                <button class="btn btn-success join-id-music"><i class="fas fa-hashtag"></i> Join by
+                                    ID</button>
+                                <button class="btn btn-secondary follow-owner-music"><i class="fas fa-walking"></i>
+                                    Follow Owner</button>
+                                <button class="btn btn-danger leave-vc-music"><i class="fas fa-sign-out-alt"></i> Leave
+                                    VC</button>
+                            </div> <!-- close controls -->
+                        </div> <!-- close input-group -->
+                    </div> <!-- close card-body -->
+                </div> <!-- close card -->
+            </section> <!-- Closing Section for Music -->
+
+            <!-- Spammer Tab -->
+            <section id="spammer" class="tab-content">
+                <header class="tab-header">
+                    <h1>Message Spammer</h1>
+                </header>
+                <div class="card">
+                    <div class="card-body">
+
+                        <div class="input-group">
+                            <label>Target Channel ID</label>
+                            <input type="text" id="spam-channel-id" placeholder="Enter Channel ID">
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Message Content</label>
+                            <textarea id="spam-content" rows="4" placeholder="Enter your message here..."></textarea>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Interval (Seconds)</label>
+                            <input type="number" id="spam-interval" value="5" min="1">
+                        </div>
+                        <div class="controls mt-20">
+                            <button id="send-once" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send
+                                Once</button>
+                            <button id="start-spam" class="btn btn-success"><i class="fas fa-sync"></i> Start
+                                Auto-Spam</button>
+                            <button id="stop-spam" class="btn btn-danger"><i class="fas fa-stop-circle"></i> Stop
+                                Spam</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reactions Tab -->
+            <section id="reactions" class="tab-content">
+                <header class="tab-header">
+                    <h1>Mass Reaction Control</h1>
+                </header>
+                <div class="card">
+                    <div class="card-body">
+
+                        <div class="input-group">
+                            <label>Channel ID</label>
+                            <input type="text" id="reaction-channel-id" placeholder="Enter Channel ID">
+                        </div>
+                        <div class="input-group mt-15">
+                            <label>Message ID</label>
+                            <input type="text" id="reaction-message-id" placeholder="Enter Message ID">
+                        </div>
+                        <div class="input-group mt-15">
+                            <label>Emoji(s) (Comma separated for multiple)</label>
+                            <input type="text" id="reaction-emojis" placeholder="🔥, ✅, ❤️">
+                        </div>
+                        <div class="controls mt-20">
+                            <button id="add-reactions" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Add Reactions
+                            </button>
+                            <button id="copy-reactions" class="btn btn-primary">
+                                <i class="fas fa-copy"></i> Copy Existing Reactions
+                            </button>
+                            <button id="remove-reactions" class="btn btn-danger">
+                                <i class="fas fa-minus"></i> Remove Reactions
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Token Manager Tab -->
+            <section id="tokens" class="tab-content">
+                <header class="tab-header">
+                    <h1>Token Manager</h1>
+                </header>
+                <div class="card">
+                    <div class="card-header">
+                        <h2><i class="fas fa-check-circle"></i> Validity Checker</h2>
+                        <span class="small">Check how many tokens are valid without saving changes.</span>
+                    </div>
+                    <div class="card-body">
+                        <button id="check-validity" class="btn btn-primary"><i class="fas fa-search"></i> Check
+                            Validity</button>
+                        <button id="extract-info" class="btn btn-secondary ml-10"><i class="fas fa-file-export"></i>
+                            Extract Info</button>
+                        <button id="auto-recover" class="btn btn-warning ml-10"><i class="fas fa-tools"></i> Auto
+                            Recover</button>
+                        <div id="validity-result" class="mt-10"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <div class="card-header">
+                        <h2><i class="fas fa-plus-circle"></i> Server Joiner</h2>
+                        <span class="small">Join all bots to a server using an invite link.</span>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="input-group">
+                            <label>Invite Link</label>
+                            <input type="text" id="join-invite-url"
+                                placeholder="Paste Discord Invite Link (e.g. discord.gg/abc)">
+                        </div>
+                        <button id="start-joiner" class="btn btn-success btn-block mt-20">
+                            <i class="fas fa-sign-in-alt"></i> Join All Bots
+                        </button>
+                        <button id="check-guilds" class="btn btn-info btn-block mt-10">
+                            <i class="fas fa-list-ul"></i> Check Joined Servers
+                        </button>
+                        <div id="guild-check-result" class="mt-15 small"
+                            style="max-height: 200px; overflow-y: auto; background: rgba(0,0,0,0.1); border-radius: 8px; padding: 10px; display: none;">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-plus"></i> Advanced Spammer</h2>
+                        <span class="small">Mass Friend Requests and Direct Message Spam.</span>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="input-group">
+                            <label>Target User (ID or Username)</label>
+                            <input type="text" id="adv-spam-target-user" placeholder="Enter User ID or Username#0000">
+                        </div>
+                        <div class="input-group mt-15">
+                            <label>Direct Message Content (Optional for Friend Requests)</label>
+                            <textarea id="adv-spam-content" rows="3" placeholder="Enter DM content here..."></textarea>
+                        </div>
+                        <div class="controls mt-20" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                            <button id="send-friend-request" class="btn btn-primary" style="flex: 1; min-width: 200px;">
+                                <i class="fas fa-user-check"></i> Send Friend Request
+                            </button>
+                            <button id="send-dm-spam" class="btn btn-danger" style="flex: 1; min-width: 200px;">
+                                <i class="fas fa-envelope"></i> Send DM Spam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-20">
+                    <div class="card-header">
+                        <h2><i class="fas fa-user-edit"></i> Profile Controls</h2>
+                        <span class="small">Update all tokens with random or custom details.</span>
+                    </div>
+                    <div class="card-body">
+
+                        <div class="profile-input-grid">
+                            <input type="text" id="custom-bio" placeholder="Custom Bio...">
+                            <div class="btn-group">
+                                <button class="btn btn-secondary profile-action" data-field="bio" data-mode="rand">Rand
+                                    Bio</button>
+                                <button class="btn btn-primary profile-action" data-field="bio" data-mode="set">Set
+                                    Bio</button>
+                            </div>
+
+                            <input type="text" id="custom-name" placeholder="Custom Name...">
+                            <div class="btn-group">
+                                <button class="btn btn-secondary profile-action" data-field="global_name"
+                                    data-mode="rand">Rand
+                                    Name</button>
+                                <button class="btn btn-primary profile-action" data-field="global_name"
+                                    data-mode="set">Set
+                                    Name</button>
+                            </div>
+
+                            <input type="text" id="custom-pronouns" placeholder="Custom Pronouns...">
+                            <div class="btn-group">
+                                <button class="btn btn-secondary profile-action" data-field="pronouns"
+                                    data-mode="rand">Rand
+                                    Pron</button>
+                                <button class="btn btn-primary profile-action" data-field="pronouns" data-mode="set">Set
+                                    Pron</button>
+                            </div>
+
+                            <input type="text" id="custom-status" placeholder="Custom Status Text...">
+                            <div class="btn-group">
+                                <button class="btn btn-secondary profile-action" data-field="custom_status"
+                                    data-mode="rand">Rand Status</button>
+                                <button class="btn btn-primary profile-action" data-field="custom_status"
+                                    data-mode="set">Set
+                                    Status</button>
+                            </div>
+
+                            <select id="avatar-list-select" class="form-select">
+                                <option value="">Select Local Avatar...</option>
+                            </select>
+                            <button id="set-specific-avatar" class="btn btn-primary">Set Selected Avatar</button>
+
+                            <input type="text" id="avatar-url-input" placeholder="Direct Image URL...">
+                            <button id="set-avatar-url" class="btn btn-primary">Set Avatar from URL</button>
+                        </div>
+                        <button id="set-random-avatar" class="btn btn-secondary btn-block mt-20"><i
+                                class="fas fa-image"></i>
+                            Set Random Avatar
+                            from Folder</button>
+                        <button id="humanize-all" class="btn btn-success btn-block mt-10"><i class="fas fa-magic"></i>
+                            Humanize All Tokens (Bulk Random Profile)</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Tab -->
+            <section id="settings" class="tab-content">
+                <header class="tab-header">
+                    <h1>Bot Settings & RPC</h1>
+                </header>
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Rich Presence (RPC) & Status</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="input-group">
+                            <label>Bot Status</label>
+                            <select id="rpc-status">
+                                <option value="online">🟢 Online</option>
+                                <option value="idle">🟡 Idle</option>
+                                <option value="dnd">🔴 Do Not Disturb</option>
+                                <option value="invisible">⚪ Offline / Invisible</option>
+                            </select>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Activity Type</label>
+                            <select id="rpc-type">
+                                <option value="playing">Playing</option>
+                                <option value="streaming">Streaming</option>
+                                <option value="listening">Listening</option>
+                                <option value="watching">Watching</option>
+                                <option value="competing">Competing</option>
+                            </select>
+                        </div>
+                        <div class="input-group mt-20">
+                            <label>Activity Text</label>
+                            <input type="text" id="rpc-text" placeholder="e.g. Netflix, Spotify">
+                        </div>
+                        <button id="update-status" class="btn btn-primary mt-20"><i class="fas fa-save"></i> Update
+                            Status</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Terminal Tab -->
+            <section id="terminal" class="tab-content">
+                <header class="tab-header">
+                    <h1>Live Terminal</h1>
+
+                </header>
+                <div class="terminal-container" id="terminal-logs">
+                    <div class="log-entry system">[SYSTEM] Terminal initialized...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>
